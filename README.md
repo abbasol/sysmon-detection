@@ -21,25 +21,13 @@ End-to-end **SOC Detection Engineering** lab focusing on behavioral endpoint mon
 
 ## Detection Rules (KQL)
 
-1. **`T1059.001 - Encoded PowerShell`**
-
-        agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\powershell.exe and winlog.event_data.CommandLine: *EncodedCommand*
-
-2. **`T1053.005 - Scheduled Task Created`**
-
-        agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\schtasks.exe and winlog.event_data.CommandLine: *create*
-
-3. **`T1069.002 - Domain Group Discovery`**
-
-        agent.name: DC01 and event.code: "1" and (winlog.event_data.Image: *\\net.exe or winlog.event_data.Image: *\\net1.exe) and winlog.event_data.CommandLine: *"Domain Admins"*
-
-4. **`T1547.001 - Registry Run Key Persistence`**
-
-        agent.name: DC01 and event.code: "13" and winlog.event_data.TargetObject: *\\CurrentVersion\\Run\\*
-
-5. **`T1033 - System Owner User Discovery`**
-
-        agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\whoami.exe
+| Rule Name | MITRE ID | Event ID | KQL Query |
+| :--- | :--- | :--- | :--- |
+| **Encoded PowerShell** | `T1059.001` | `1` | `agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\powershell.exe and winlog.event_data.CommandLine: *EncodedCommand*` |
+| **Scheduled Task Created** | `T1053.005` | `1` | `agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\schtasks.exe and winlog.event_data.CommandLine: *create*` |
+| **Domain Group Discovery** | `T1069.002` | `1` | `agent.name: DC01 and event.code: "1" and (winlog.event_data.Image: *\\net.exe or winlog.event_data.Image: *\\net1.exe) and winlog.event_data.CommandLine: *"Domain Admins"*` |
+| **Registry Run Key Persistence** | `T1547.001` | `13` | `agent.name: DC01 and event.code: "13" and winlog.event_data.TargetObject: *\\CurrentVersion\\Run\\*` |
+| **System Owner User Discovery** | `T1033` | `1` | `agent.name: DC01 and event.code: "1" and winlog.event_data.Image: *\\whoami.exe` |
 
 ## Screenshots
 
